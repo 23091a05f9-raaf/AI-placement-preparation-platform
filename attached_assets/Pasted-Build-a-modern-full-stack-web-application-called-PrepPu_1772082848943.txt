@@ -1,0 +1,88 @@
+Build a modern full-stack web application called "PrepPulse" — an AI-Powered Placement Preparation Platform designed for students preparing for campus placements.
+
+TECH STACK:
+- Frontend: React.js + Tailwind CSS
+- Backend: Node.js + Express.js
+- Database: MongoDB
+- Authentication: JWT-based login/signup
+- AI Integration: OpenAI API (for interview questions, resume feedback, and study guidance)
+- UI Style: Modern, minimal, dark theme with glassmorphism
+- Animations: Smooth transitions and animated background support
+
+CORE FEATURES:
+
+1. Landing Page
+- Hero section with animated background
+- Project name: PrepPulse
+- Tagline: "Prepare Smart. Crack Faster."
+- Sections:
+  - Features
+  - How It Works
+  - Testimonials
+  - Call-to-action buttons (Register / Login)
+
+2. Authentication System
+- User Signup/Login
+- JWT authentication
+- Password hashing using bcrypt
+- Protected routes
+
+3. Dashboard
+- Personalized welcome message
+- Progress tracking cards
+- Daily preparation streak
+- Recommended practice topics
+
+4. AI Interview Preparation
+- Generate interview questions based on:
+  - Role (Software Engineer, Data Analyst, etc.)
+  - Difficulty level
+- AI mock interview chat interface
+- Answer evaluation with feedback
+
+5. Resume Analyzer (AI Feature)
+- Upload resume (PDF)
+- AI analyzes and provides:
+  - Skill suggestions
+  - Improvement tips
+  - ATS score
+
+6. Coding Practice Section
+- List of DSA problems
+- Difficulty filters (Easy / Medium / Hard)
+- Track solved problems
+- Progress visualization
+
+7. Study Planner
+- Users create daily/weekly preparation plans
+- Task completion tracking
+
+8. Admin Features
+- Manage users
+- View platform analytics
+
+UI REQUIREMENTS:
+- Responsive design
+- Sidebar navigation dashboard
+- Card-based layout
+- Gradient buttons
+- Smooth hover animations
+
+PROJECT STRUCTURE:
+- Separate frontend and backend folders
+- REST API architecture
+- Environment variables for API keys
+
+EXTRA:
+- Clean reusable components
+- Proper folder structure
+- Commented code
+- Error handling middleware
+- Loading states and notifications
+
+Generate:
+- Complete folder structure
+- Starter backend APIs
+- React pages & components
+- Example AI integration functions
+- Sample database schemas
