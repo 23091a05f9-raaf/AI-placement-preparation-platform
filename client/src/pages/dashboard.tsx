@@ -18,7 +18,7 @@ export default function Dashboard() {
   const completedProblems = progress?.filter(p => p.completed).length || 0;
   const progressPercent = totalProblems > 0 ? (completedProblems / totalProblems) * 100 : 0;
 
-  const activePlans = studyPlans?.filter(p => !p.tasks.every((t:any) => t.completed)).length || 0;
+  const activePlans = studyPlans?.filter(p => !(p.tasks as any[]).every((t:any) => t.completed)).length || 0;
 
   return (
     <motion.div 
@@ -94,7 +94,7 @@ export default function Dashboard() {
           <div className="flex justify-between items-center">
             <h2 className="text-2xl font-display font-semibold">Today's Focus</h2>
             <Link href="/planner">
-              <Button variant="link" className="text-primary px-0">View Planner</Button>
+              <Button variant="ghost" className="text-primary px-0">View Planner</Button>
             </Link>
           </div>
           <div className="glass-panel p-6 rounded-2xl h-full min-h-[200px]">
@@ -107,7 +107,7 @@ export default function Dashboard() {
               </div>
             ) : (
               <div className="space-y-4">
-                {studyPlans[0].tasks.slice(0, 4).map((task: any, idx: number) => (
+                {(studyPlans[0].tasks as any[]).slice(0, 4).map((task: any, idx: number) => (
                   <div key={idx} className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
                     <CheckCircle2 className={`h-5 w-5 ${task.completed ? 'text-green-500' : 'text-muted-foreground'}`} />
                     <span className={`text-sm ${task.completed ? 'line-through text-muted-foreground' : 'text-foreground'}`}>

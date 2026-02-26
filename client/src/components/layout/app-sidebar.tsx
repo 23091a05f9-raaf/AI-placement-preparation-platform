@@ -33,7 +33,7 @@ const navItems = [
 
 export function AppSidebar() {
   const [location] = useLocation();
-  const { user, logout, isLoggingOut } = useAuth();
+  const { user, logoutMutation } = useAuth();
 
   return (
     <Sidebar className="border-r border-white/5 bg-background/50 backdrop-blur-xl">
@@ -95,11 +95,11 @@ export function AppSidebar() {
         <Button 
           variant="ghost" 
           className="w-full justify-start text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-xl"
-          onClick={() => logout()}
-          disabled={isLoggingOut}
+          onClick={() => logoutMutation.mutate()}
+          disabled={logoutMutation.isPending}
         >
           <LogOut className="w-4 h-4 mr-2" />
-          {isLoggingOut ? "Logging out..." : "Log out"}
+          {logoutMutation.isPending ? "Logging out..." : "Log out"}
         </Button>
       </SidebarFooter>
     </Sidebar>

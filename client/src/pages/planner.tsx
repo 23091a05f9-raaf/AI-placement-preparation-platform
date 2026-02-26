@@ -74,7 +74,7 @@ export default function PlannerPage() {
         {plans?.map((plan) => (
           <div key={plan.id} className="glass-card p-6 rounded-3xl relative overflow-hidden group">
             {/* Soft background glow based on completion */}
-            {plan.tasks.every((t:any) => t.completed) && plan.tasks.length > 0 && (
+            {(plan.tasks as any[]).every((t:any) => t.completed) && (plan.tasks as any[]).length > 0 && (
               <div className="absolute inset-0 bg-emerald-500/5 pointer-events-none" />
             )}
 
@@ -89,7 +89,7 @@ export default function PlannerPage() {
             </div>
 
             <div className="space-y-3 relative z-10 mb-6">
-              {plan.tasks.map((task: any, idx: number) => (
+              {(plan.tasks as any[]).map((task: any, idx: number) => (
                 <div key={task.id} className="flex items-center gap-3 bg-black/20 p-3 rounded-xl border border-white/5">
                   <button onClick={() => handleToggleTask(plan, idx)} className="text-muted-foreground hover:text-emerald-500">
                     {task.completed ? <CheckCircle2 className="h-5 w-5 text-emerald-500" /> : <Circle className="h-5 w-5" />}
